@@ -1,12 +1,12 @@
-# Opal Palace
+# Opal Palace 4
 
 A memory for Claude that lives in the cloud, made by **@whysamik** (Instagram) · **@whysamik_** (Discord). An independent project, not affiliated with Anthropic or GitHub.
 
 You talk to Claude in ordinary chats, and your computer can be off. What a later chat will need is saved at once into a private GitHub repository (an online folder that keeps every version) of your own, and the next chat knows it: who you are, what you work on, what you decided and why. When something is to be made, a chat writes it down as a *work package*, and the threads of a second project do the packages side by side.
 
-**Obsidian Palace or Opal Palace?** They have the same idea and are two separate things. [Obsidian Palace](https://github.com/howsamik/Obsidian-Palace-4) keeps the memory as notes on your own computer and needs that computer to be awake. Opal Palace keeps it on GitHub, so it does not need your computer, and many threads can write into it at the same time. Its files are made for Claude and not for reading by eye.
+**Obsidian Palace or Opal Palace?** They have the same idea and are two separate things. [Obsidian Palace](https://github.com/howsamik/Obsidian-Palace) keeps the memory as notes on your own computer and needs that computer to be awake. Opal Palace keeps it on GitHub, so it does not need your computer, and many threads can write into it at the same time. Its files are made for Claude and not for reading by eye.
 
-**How new it is:** first published on 27 December 2026. The script has been tested with 40 saves at the same moment, and the whole of it was tried with a small made-up memory. Not tried yet: a phone, months of notes, and every Claude plan but one (Ultra).
+**How new it is:** first published on 27 December 2026. The script has been tested with 40 saves at the same moment ([the tests](tests/test.sh)), and the whole of it was tried with a small made-up memory. Not tried yet: a phone, months of notes, and every Claude plan but one (Ultra).
 
 ---
 
