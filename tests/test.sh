@@ -104,13 +104,16 @@ ok "$($P init)" "missing in the command" "init wants the person's name"; ok "$($
 $P project new "Garden" "a vegetable garden" >/dev/null; ok "$($P start garden)" "a vegetable garden" "first project"; ok "$($P setup done)" "finished" "setup is finished"; X=$($P start); ok "$X" "Set up on 20" "it says since when"; no "$X" "not finished" "and stops asking"; ok "$($P setup done)" "NOT DONE" "only once"; ok "$X" "No passphrase is set" "it says that the passphrase is missing"
 echo "== 14 the guide"; G="python3 -B $PLUGIN/../opal-initiate/scripts/guide.py"
 ok "$($G repo)" "name: opal-palace-4-[a-z0-9]\{6\}$" "a name with six random letters"; no "$($G repo | head -1)" "$($G repo | head -1)" "a new one each time"; ok "$($G repo)" "github.com/new?name=opal-palace-4-[a-z0-9]*&visibility=private" "the link asks for a private one"
-for c in welcome memory access room chat passphrase ready worker; do $G card $c --repo mira/opal-palace-4-k7m2qx | python3 -c "
+for c in welcome memory access room chat hall passphrase ready worker done; do $G card $c --repo mira/opal-palace-4-k7m2qx --name Mira | python3 -c "
 import sys,html.parser
 class H(html.parser.HTMLParser):
-    n=[]; bad=0
-    def handle_starttag(s,t,a): t in ('br',) or s.n.append(t)
+    n=[]; bad=0; main=0; ids=[]
+    def handle_starttag(s,t,a):
+        a=dict(a); s.main+=a.get('class')=='m'; s.ids+=[a['id']] if 'id' in a else []; t in ('br','link','input') or s.n.append(t)
     def handle_endtag(s,t): s.bad+= not s.n or s.n.pop()!=t
-h=H(); x=sys.stdin.read(); h.feed(x); print('  ok   card $c' if not h.n and not h.bad and len(x)<4000 and x.count('class=m')+x.count('class=\"m\"')==1 else '  FAIL card $c')"; ok "$($G text $c --repo mira/opal-palace-4-k7m2qx)" "Memory" "text $c"; done
+h=H(); x=sys.stdin.read(); h.feed(x)
+print('  ok   card $c' if not h.n and not h.bad and len(x)<3000 and x.count('integrity=')==2 and h.ids.count('opal')==1 and h.main==('$c'!='done') else '  FAIL card $c')"; ok "$($G text $c --repo mira/opal-palace-4-k7m2qx)" "The heart" "text $c"; done
+A="$PLUGIN/../../../../art"; for f in css js; do ok "$($G card done)" "opal.$f\" integrity=\"sha384-$(openssl dgst -sha384 -binary $A/opal.$f | base64 -w0)\"" "the fingerprint of opal.$f fits the file"; done; ok "$($G card ready --name "O'Neil <b>")" "Welcome home, O&#x27;Neil &lt;b&gt;" "a name cannot break a card"
 ok "$($G card memory --repo 'x\"><script>')" "NOT DONE" "no strange repository name"; ok "$($G card access --repo a/b --link https://example.org)" "NOT DONE" "no link to another site"; ok "$($G card access --repo a/b --link https://github.com/settings/installations)" "settings/installations" "a link to GitHub is shown"
 X=$($G instructions talking --repo mira/opal-palace-4-k7m2qx --name "Mira"); ok "$(head -2 <<<"$X" | tr '\n' ' ')" "^Opal Palace memory: mira/opal-palace-4-k7m2qx Opal Palace room: talking" "the talking room's text starts right"; ok "$X" "I am Mira\." "with the name"; no "$X" "<your" "and no gaps"; X=$($G instructions worker --repo mira/x --name "Mira"); ok "$X" "room: worker" "the worker room's text"; no "$X" "<your" "without gaps too"
 } 2>&1 | tee $LOG

@@ -1,3 +1,5 @@
+![A palace of opal at night, all its lamps lit](docs/palace.jpg)
+
 # Opal Palace 4
 
 A memory for Claude that lives in the cloud, made by **@whysamik** (Instagram) · **@whysamik_** (Discord). An independent project, not affiliated with Anthropic or GitHub.
@@ -38,7 +40,7 @@ The plugin opens only in a project whose name begins with *Opal Palace* and whos
 /opal-initiate
 ```
 
-Claude takes you through the rest, one step at a time, with a picture for each, and waits for you after every step. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
+A palace rises while you set it up: first its heart, which is your memory, then the hall where you talk, then the lamps. Claude leads you through it one step at a time, and waits for you after every one. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
 
 You can stop at any point and type the command again later. The same setup without the guide is described under *By hand*, at the end.
 
@@ -61,7 +63,7 @@ If a chat says that connecting to your repository was refused, answer *yes*. Cla
 - **Your repository must be private.** Everything except private lines is stored there as readable text. Whoever can open the repository, or your Claude account inside these projects, can read it.
 - **Private lines are encrypted** with a passphrase that you choose in the first chat. It is stored nowhere. **If you forget it, those lines are lost for good**, so write it down away from the computer. You type it into a chat, so it stands in that chat's history: delete that chat afterwards, and do not use a phrase that is a password elsewhere.
 - **Some requests wait for the passphrase,** such as "tell me everything you know about me". That part is a rule Claude follows, and not a lock.
-- The script talks to GitHub and to nothing else. The first time you use private lines, it may install the Python package `cryptography`.
+- The script talks to GitHub and to nothing else. The palace you see during setup is drawn by two small files of this repository, which your browser loads from jsDelivr, a public delivery network for GitHub files. They come from one fixed version, their fingerprint is checked, and nothing about you is sent along. The first time you use private lines, it may install the Python package `cryptography`.
 
 ## Updates
 
