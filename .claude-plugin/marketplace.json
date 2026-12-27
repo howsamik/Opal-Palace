@@ -1,0 +1,12 @@
+{
+  "name": "opal-palace",
+  "description": "Opal Palace: a long-term memory for Claude in a private GitHub repository of your own.",
+  "owner": { "name": "whysamik" },
+  "plugins": [
+    {
+      "name": "opal-palace",
+      "source": "./plugins/opal-palace",
+      "description": "A long-term memory for Claude in a private GitHub repository of your own, with work packages that many threads can share."
+    }
+  ]
+}

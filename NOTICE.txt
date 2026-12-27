@@ -1,0 +1,25 @@
+Opal Palace
+Copyright (C) 2026 @whysamik
+Made by @whysamik (Instagram) · @whysamik_ (Discord)
+https://github.com/howsamik/Opal-Palace
+
+This work is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. The full text of the licence is in the file
+LICENSE of the repository named above and at https://www.gnu.org/licenses/gpl-3.0.html.
+
+ADDED TERMS, under section 7 of the licence
+
+1. Credit. Every copy that is passed on, changed or not, keeps the first four
+   lines of this notice.
+
+2. Changed copies. A changed copy says that it was changed, and does not
+   present itself as the original.
+
+3. What you write is yours. As an additional permission, you may use, share and
+   license the notes and files that you or an AI model save in your own memory
+   repository, and the first pages that the plugin puts there, in any way you
+   like. This permission does not cover the rules and the script of the plugin,
+   or another memory system made from them.
