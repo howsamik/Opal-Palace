@@ -1,4 +1,4 @@
-![A palace of opal at night, all its lamps lit](docs/palace.jpg)
+![A palace like a castle on a rock, light in every window, an opal at its heart](docs/palace.jpg)
 
 # Opal Palace 4
 
@@ -40,7 +40,7 @@ The plugin opens only in a project whose name begins with *Opal Palace* and whos
 /opal-initiate
 ```
 
-A palace rises while you set it up: first its heart, which is your memory, then the hall where you talk, then the lamps. Claude leads you through it one step at a time, and waits for you after every one. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
+A palace is built while you set it up: first its heart, which is your memory, then the hall where you talk, then the light in its windows. Claude leads you through it one step at a time, and waits for you after every one. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
 
 You can stop at any point and type the command again later. The same setup without the guide is described under *By hand*, at the end.
 

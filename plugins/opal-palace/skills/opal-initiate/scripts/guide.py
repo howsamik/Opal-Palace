@@ -11,13 +11,13 @@ Cards: welcome, memory, access, room, chat; in the new project: hall, passphrase
 import datetime, html, json, pathlib, re, secrets, sys
 from urllib.parse import quote
 
-STEPS = ["The heart: your memory", "The hall: your room", "The lamps: your first chat", "The towers: the worker room (optional)"]
+STEPS = ["The heart: your memory", "The hall: your room", "The lamps: your first chat", "The wings: the worker room (optional)"]
 AT = dict(welcome=0, memory=1, access=1, room=2, chat=3, hall=3, passphrase=3, ready=4, worker=4, done=5)
 # The palace itself is drawn by two files of the public repository. jsDelivr delivers them, from one fixed commit, and the browser compares their fingerprints.
 ART = "https://cdn.jsdelivr.net/gh/howsamik/Opal-Palace@{commit}/art/"
-COMMIT = "c1892f79dafab6047cd4a915afefe7a69ab9212c"
-CSS_SUM = "sha384-PXfsLVHMMiHHwdM8qGdJrel4dl0YFQYFYSFYFN1DY//WRlfrFFICLUIQDRF2m5b0"
-JS_SUM = "sha384-ccMDmxUd8IKAG7IT8+YVBpT/d8KmDVoCPYT8mlN5c9A1BQvLlCDbOr+n9dBnPrnT"
+COMMIT = "d2b626630dfa3eb97c08a037f24c3c46c0abb976"
+CSS_SUM = "sha384-t4TSQj7yMtZhHe4KvNYxRfowoQRTa/lnb3gE3Oo3DJqkuFZgZCUzvIBx52dBRTmi"
+JS_SUM = "sha384-jkNsZ3YTb5sGs4h7wVsJnBmpm0X5EgVEBt7T0h7QsJP90NNxTBSo6P6z4cUNMHv5"
 e = html.escape
 NEW = "https://github.com/new?name={}&visibility=private&description=" + quote("The memory of my Opal Palace")
 
@@ -50,9 +50,9 @@ def cards(repo, url, name):
     short = (repo or "opal-palace-4-…").split("/")[-1]; url = url or NEW.format(quote(short)); who = f", {name}" if name else ""
     own = "github.com/new" not in url; d = datetime.date.today(); founded = f"Founded on {d.day} {d:%B %Y}"
     gate = "var n=document.getElementById('who').value.trim();if(n)sendPrompt('Open the gates. Call me '+n+'.');else document.getElementById('err').textContent='Tell me your name first.'"
-    mine = '<div class="g">' + box("ti-scale", "“We decided …”", "kept with its reason") + box("ti-lock", "“Keep this private”", "locked with your key") + box("ti-package", "“Make a work package”", "for the towers") + box("ti-list-check", "“What is still open?”", "in any chat") + "</div>"
+    mine = '<div class="g">' + box("ti-scale", "“We decided …”", "kept with its reason") + box("ti-lock", "“Keep this private”", "locked with your key") + box("ti-package", "“Make a work package”", "for the wings") + box("ti-list-check", "“What is still open?”", "in any chat") + "</div>"
     return dict(
-        welcome=("A palace drawn as a constellation in the night sky. It is built in four steps: the heart, the hall, the lamps and the towers.", "Welcome to Opal Palace", "A place where Claude remembers you",
+        welcome=("A palace like a castle on a rock, still drawn as a constellation on brushed steel. It is built in four steps: the heart, the hall, the lamps and the wings.", "Welcome to Opal Palace", "A place where Claude remembers you",
             '<div class="g">' + box("ti-sparkles", "It remembers", "in every chat") + box("ti-lock", "It is yours", "private, in your own hands") + box("ti-hammer", "It builds", "while you do something else") + "</div>"
             + f'<div class="b"><input class="name" id="who" aria-label="Your name" aria-describedby="err" placeholder="What shall Claude call you?" value="{e(name or "", quote=True)}" oninput="document.getElementById(\'err\').textContent=\'\'"><button class=m onclick="{gate}">Open the gates ↗</button><div class="err" id="err" aria-live="polite"></div></div>',
             ["It remembers, in every chat. It is yours: private, in your own hands. It builds, while you do something else.", "Tell me your name, and we open the gates."]),
@@ -64,15 +64,15 @@ def cards(repo, url, name):
             window("github.com", row(1, "ti-circle-dot", "Only select repositories", "and pick the new one below") + field("Select repositories", short, 2, True) + press(3, "Save"))
             + buttons(*([link("Open this page", url)] if own else []), say("Done, try again", f"Done. Try again to connect {short} with write access.", not own, "ti-check"), OTHER),
             [*([f"1. Open {url}"] if own else []), f"Choose Only select repositories and pick {short}, then Save", "Say: done, try again"]),
-        room=("Claude's page for a new project: the name is Opal Palace, the project coordinator is off, and the prepared text goes into the instructions.", "Its heart is beating. Now the hall", "The room where you talk",
+        room=("Claude's page for a new project: the name is Opal Palace, the project coordinator is off, and the prepared text goes into the instructions.", "The heart is set. Now the hall", "The room where you talk",
             window("claude.ai  ·  Projects", field("Name", "Opal Palace", 1) + row(2, "ti-toggle-left", "Project coordinator", "off, if you see it") + field("Instructions", "Opal Palace memory: …   (paste the whole text)", 3))
             + buttons(link("Open Projects", "https://claude.ai/projects"), say("The hall stands", "Done. The project exists and the text is in its instructions.", icon="ti-check"), OTHER),
             ["1. In Claude, open Projects and create a new project named: Opal Palace", "2. If you see the switch Project coordinator, turn it off", "3. Open the project's instructions and paste the whole text", "Say: done"]),
-        chat=("Inside the new project, a new chat starts with the message: slash opal, set up the palace.", "The hall stands. Go in and light the lamps", "Your first chat, in the new project",
+        chat=("Inside the new project, a new chat starts with the message: slash opal, set up the palace.", "The hall stands. Step inside", "Light its lamps with your first chat",
             window("claude.ai  ·  Opal Palace", '<div class="r">' + num(1) + '<div class="f"><span style="color:var(--text-accent)">/opal</span> Set up the palace.</div>' + num(2) + ic("ti-arrow-up") + "</div>")
-            + buttons(say("I am inside", "The palace opened in the new project.", True, "ti-door-enter"), say("The door is stuck", "It did not open there. Help me find out why.", icon="ti-alert-triangle")),
+            + buttons(say("I am inside", "The palace opened in the new project.", True, "ti-door-enter"), say("It did not open", "It did not open there. Help me find out why.", icon="ti-alert-triangle")),
             ["1. Open the project Opal Palace and start a new chat", "2. Send: /opal Set up the palace.", "Setup goes on there"]),
-        hall=("The hall of the palace stands, its lamps are still dark.", f"Welcome to your hall{who}", "A few questions, and the lamps are lit",
+        hall=("The hall of the palace stands, its lamps are still dark.", f"Welcome to your hall{who}", "A few questions, and its lamps are lit",
             buttons(say("Light the first lamp", "Light the first lamp. Ask me the first question.", True, "ti-flame"), say("I have a handover", "I have a handover from another memory. Tell me how to give it to you.", icon="ti-file-import"), say("Later", "Not now. Go on with this another time.")),
             ["Say: light the first lamp   or: I have a handover   or: later"]),
         passphrase=("The passphrase locks private lines. Write it on paper first: at least 20 letters and digits, not a password you use elsewhere. If it is lost, private lines are lost.", "The key to your secrets", "Chosen once, known only to you",
@@ -80,13 +80,13 @@ def cards(repo, url, name):
             + buttons(say("I have written it down", "I have written the passphrase down. Ask me for it.", True, "ti-check"), say("Not now", "I do not want a passphrase now.")),
             ["Write it on paper first. 20 letters or more. Not a password you use elsewhere. If it is lost, private lines are lost for good.", "Say: written down   or: not now"]),
         ready=("The lamps of the palace are lit. Examples of what to say: we decided, keep this private, make a work package, what is still open.", f"Welcome home{who}", founded,
-            mine + buttons(say("Raise the towers", "Help me make the worker room.", True, "ti-hammer"), say("I have a handover", "I have a handover from another memory. Tell me how to give it to you.", icon="ti-file-import"), say("That is all", "That is all for now.")),
-            ["You can say: we decided … | keep this private: … | make a work package that … | what is still open?", "Next, if you like: the towers (the worker room), or a handover from another memory"]),
-        worker=("Claude's page for a second project: the name is Opal Palace worker, the project coordinator is on, the memory's repository is added, and the prepared text goes into the instructions.", "Raise the towers", "A second room, where threads work for you",
+            mine + buttons(say("Add the wings", "Help me make the worker room.", True, "ti-hammer"), say("I have a handover", "I have a handover from another memory. Tell me how to give it to you.", icon="ti-file-import"), say("That is all", "That is all for now.")),
+            ["You can say: we decided … | keep this private: … | make a work package that … | what is still open?", "Next, if you like: the wings (the worker room), or a handover from another memory"]),
+        worker=("Claude's page for a second project: the name is Opal Palace worker, the project coordinator is on, the memory's repository is added, and the prepared text goes into the instructions.", "Add the wings", "A second room, where threads work for you",
             window("claude.ai  ·  Projects", field("Name", "Opal Palace worker", 1) + row(2, "ti-toggle-right", "Project coordinator", "on") + field("Context: GitHub repository", short, 3, True) + field("Instructions", "Opal Palace memory: …   (paste the whole text)", 4))
-            + buttons(link("Open Projects", "https://claude.ai/projects"), say("The towers stand", "Done. The worker room exists.", icon="ti-check"), OTHER),
+            + buttons(link("Open Projects", "https://claude.ai/projects"), say("The wings stand", "Done. The worker room exists.", icon="ti-check"), OTHER),
             ["1. In Claude, create a second project named: Opal Palace worker", "2. Leave the switch Project coordinator on", f"3. Under Context, add the repository {short}", "4. Open its settings and paste the whole text into the instructions", "Say: done"]),
-        done=("The whole palace is finished and lit, with fireworks above it.", f"The palace is complete{who}", founded, mine,
+        done=("The whole palace is finished, with light in every window.", f"The palace is complete{who}", founded, mine,
             ["The palace is complete.", "You can say: we decided … | keep this private: … | make a work package that … | what is still open?"]))
 
 
