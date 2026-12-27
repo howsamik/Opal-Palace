@@ -4,4 +4,4 @@ A long-term memory for Claude, kept in a private GitHub repository of your own. 
 
 This plugin is the program: the rules and one script. It holds no memory and no address. It opens only in a Claude project whose name begins with "Opal Palace" and whose instructions name your repository, and it stays silent everywhere else. It sends data to GitHub and to nothing else, and lines you call private are encrypted with your passphrase first.
 
-How to set it up, with the text for both projects: https://github.com/howsamik/Opal-Palace
+To set it up, type /opal-initiate in any chat: Claude leads you through it with pictures. More: https://github.com/howsamik/Opal-Palace

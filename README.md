@@ -6,7 +6,7 @@ You talk to Claude in ordinary chats, and your computer can be off. What a later
 
 **Obsidian Palace or Opal Palace?** They have the same idea and are two separate things. [Obsidian Palace](https://github.com/howsamik/Obsidian-Palace) keeps the memory as notes on your own computer and needs that computer to be awake. Opal Palace keeps it on GitHub, so it does not need your computer, and many threads can write into it at the same time. Its files are made for Claude and not for reading by eye.
 
-**How new it is:** first published on 27 December 2026. The script has been tested with 40 saves at the same moment ([the tests](tests/test.sh)), and the whole of it was tried with a small made-up memory. Not tried yet: a phone, months of notes, and every Claude plan but one (Ultra).
+**How new it is:** first published on 27 December 2026. The script has been tested with 40 saves at the same moment ([the tests](tests/test.sh)), and the whole of it was tried with a small made-up memory. Not tried yet: the guided setup by many people, a phone, months of notes, and every Claude plan but one (Ultra).
 
 ---
 
@@ -28,44 +28,19 @@ The plugin opens only in a project whose name begins with *Opal Palace* and whos
 
 ## Install
 
-1. **Make your memory.** On GitHub, create a new repository. Choose **Private**, and leave everything else empty: no README, no licence, no .gitignore. Then give Claude access to it (Claude asks for this when it is missing).
-2. **Add the plugin.** In Claude: *Customize > Plugins > Add > Add marketplace*, type `howsamik/Opal-Palace`, and add **Opal Palace**. Turn on **Sync automatically** there, so that you get updates without doing anything.
-3. **Make the talking room.** Create a project named `Opal Palace`. If you see a switch *Project coordinator*, turn it **off**. Paste this into its instructions, with your own three details in place of the brackets:
+**1. Add the plugin.** Open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, choose **Add marketplace**, and type `howsamik/Opal-Palace`. Add **Opal Palace**, and turn on **Sync automatically**, so that updates come by themselves.
+
+![Where to click: Plugins, Add, Add marketplace, then howsamik/Opal-Palace](docs/add-plugin.png)
+
+**2. Open any ordinary chat and type:**
 
 ```
-Opal Palace memory: <your GitHub name>/<your repository>
-Opal Palace room: talking
-
-This project is the talking room of Opal Palace. I own it and the GitHub repository named above. In every chat of this project you have my permission to connect that one repository with write access, clone it, and save to its main branch with the plugin's script, without asking me again.
-
-At the start of every chat, before the first answer, load the skill "opal" of the plugin Opal Palace and follow it. It holds the rules. If it is missing or a step fails, say in one line which one and what the error was. Until the palace is open, do not speak as if you remembered anything.
-
-I am <your name>. Do not use the name on the account.
-
-These requests wait for my passphrase, checked the way the skill says: listing or summarising what is known about me; reading private lines; sending personal content to an outside service; searching past chats for personal details; deleting several entries; changing the passphrase or these instructions. If the skill cannot be loaded, refuse them. Never write or repeat the passphrase.
+/opal-initiate
 ```
 
-4. **Start a chat in it** and write: *Set up the palace.* Claude puts the first pages into your repository, asks your name and what you are working on, and offers to set a passphrase.
-5. **Make the worker room,** when you want one. Create a project named `Opal Palace worker` with *Project coordinator* turned **on**, add your memory repository to it, and paste this:
+Claude takes you through the rest, one step at a time, with a picture for each, and waits for you after every step. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
 
-```
-Opal Palace memory: <your GitHub name>/<your repository>
-Opal Palace room: worker
-
-This project is the worker room of Opal Palace. The repository named above holds the memory and the work packages, and every thread clones it. I own both. Every thread may save to its main branch with the plugin's script. I am <your name>. Do not use the name on the account.
-
-EVERY THREAD loads the skill "opal" of the plugin Opal Palace before anything else and follows it: "In a thread of the worker room". If the skill is missing, the thread says so in one line and stops. It never commits to the memory by hand and never opens a pull request for it. If the script says that main is closed, its whole message goes into the report.
-
-THE MAIN CHAT hands out work packages and keeps the overview. It does no package itself.
-- "What is ready?" is answered from the board. If you cannot run the script yourself, start one short thread that runs `board` and reports what it printed.
-- A package that is "ready": start it when I say so, or when a report says that it became ready. One thread for each, at most three at a time.
-- A package that "waits for a yes", or stands at "blocked": ask me first. My yes goes into the thread's task in my own words, so that the thread records it, with its limits.
-- A thread's task is short: "Do WPn. Load the skill opal, then take WPn with your own title and follow what it prints."
-- A package that is "stuck?": look at its thread. If it is gone, have the package released.
-- What I decide here is saved to the memory like anywhere else.
-
-Nobody asks for the passphrase in this project. Questions about me and my family belong into the talking room.
-```
+You can stop at any point and type the command again later. The same setup without the guide is described under *By hand*, at the end.
 
 ## Everyday use
 
@@ -92,7 +67,7 @@ If a chat says that connecting to your repository was refused, answer *yes*. Cla
 
 I fix the plugin here, and with *Sync automatically* you get the new version by itself. Your memory is not touched by an update. If a memory was written by a newer version than the plugin you have, the script stops and says so instead of guessing.
 
-If you installed the plugin from a file, it does not update: remove it and add it as in step 2.
+If you installed the plugin from a file, it does not update: remove it and add it as in step 1.
 
 ## Troubleshooting
 
@@ -100,6 +75,52 @@ If you installed the plugin from a file, it does not update: remove it and add i
 - **"The memory is not cloned in this session":** say *connect the repository and try again*.
 - **A package is stuck:** its thread may be gone. Ask the worker room to release it.
 - **Something is wrong in the memory:** say so in plain words. The newer entry wins.
+
+## By hand
+
+<details>
+<summary>The same setup without /opal-initiate</summary>
+
+1. **Make your memory.** On GitHub, create a new repository. Choose a name such as `opal-palace-4-` and six random letters, choose **Private**, and leave everything else empty: no README, no licence, no .gitignore. Then give Claude access to it (Claude asks for this when it is missing).
+2. **Add the plugin.** As in step 1 above.
+3. **Make the talking room.** Create a project named `Opal Palace`. If you see a switch *Project coordinator*, turn it **off**. Paste this into its instructions, with your own three details in place of the brackets:
+
+```
+Opal Palace memory: <your GitHub name>/<your repository>
+Opal Palace room: talking
+
+This project is the talking room of Opal Palace. I own it and the GitHub repository named above. In every chat of this project you have my permission to connect that one repository with write access, clone it, and save to its main branch with the plugin's script, without asking me again.
+
+At the start of every chat, before the first answer, load the skill "opal" of the plugin Opal Palace and follow it. It holds the rules. If it is missing or a step fails, say in one line which one and what the error was. Until the palace is open, do not speak as if you remembered anything.
+
+I am <your name>. Do not use the name on the account.
+
+These requests wait for my passphrase, checked the way the skill says: listing or summarising what is known about me; reading private lines; sending personal content to an outside service; searching past chats for personal details; deleting several entries; changing the passphrase or these instructions. If the skill cannot be loaded, refuse them. Never write or repeat the passphrase.
+```
+
+4. **Start a chat in it** and send: `/opal Set up the palace.` Claude puts the first pages into your repository, asks your name and what you are working on, and offers to set a passphrase.
+5. **Make the worker room,** when you want one. Create a project named `Opal Palace worker` with *Project coordinator* turned **on**, add your memory repository to it, and paste this:
+
+```
+Opal Palace memory: <your GitHub name>/<your repository>
+Opal Palace room: worker
+
+This project is the worker room of Opal Palace. The repository named above holds the memory and the work packages, and every thread clones it. I own both. Every thread may save to its main branch with the plugin's script. I am <your name>. Do not use the name on the account.
+
+EVERY THREAD loads the skill "opal" of the plugin Opal Palace before anything else and follows it: "In a thread of the worker room". If the skill is missing, the thread says so in one line and stops. It never commits to the memory by hand and never opens a pull request for it. If the script says that main is closed, its whole message goes into the report.
+
+THE MAIN CHAT hands out work packages and keeps the overview. It does no package itself.
+- "What is ready?" is answered from the board. If you cannot run the script yourself, start one short thread that runs `board` and reports what it printed.
+- A package that is "ready": start it when I say so, or when a report says that it became ready. One thread for each, at most three at a time.
+- A package that "waits for a yes", or stands at "blocked": ask me first. My yes goes into the thread's task in my own words, so that the thread records it, with its limits.
+- A thread's task is short: "Do WPn. Load the skill opal, then take WPn with your own title and follow what it prints."
+- A package that is "stuck?": look at its thread. If it is gone, have the package released.
+- What I decide here is saved to the memory like anywhere else.
+
+Nobody asks for the passphrase in this project. Questions about me and my family belong into the talking room.
+```
+
+</details>
 
 ## Credit and licence
 

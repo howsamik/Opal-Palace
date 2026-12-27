@@ -25,7 +25,8 @@ Private lines (locked with the passphrase; saving needs no passphrase, reading d
 The keeper
   tidy begin --by "<who>" | tidy finish <id> <id> ... | tidy stop
 A new palace
-  init                                           in the clone of an empty repository: puts the first pages into it
+  init "<name of the person>"                    in the clone of an empty repository: puts the first pages into it
+  setup done                                     the first chat has gone through everything
 """
 import base64, contextlib, datetime, fcntl, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tempfile, time, unicodedata
 
@@ -391,13 +392,21 @@ def add_file(proj, path):
         f = wt / project_dir(wt, proj) / "files" / p.name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(data)
     publish(write, f"file: {p.name} ({slug(proj)})"); print(f"Saved: projects/{slug(proj)}/files/{p.name}")
 
-def init():
+OPEN = "Setup: not finished"
+def init(name):
     """The first pages of a new palace, in the clone of an empty repository."""
     if git("ls-remote", "origin").stdout.strip(): stop("this repository is not empty. A new palace needs an empty one.")
     src = pathlib.Path(__file__).resolve().parent.parent / "assets" / "memory"
     shutil.copytree(src, HERE, dirs_exist_ok=True)
+    put(HERE / "core/identity.md", f"# Who the person is\n\nThe person is called {' '.join(name.split())}.\n\n{OPEN}\n")
     git("checkout", "-q", "-B", "main"); git("add", "-A"); git("commit", "-qm", "palace: a new Opal Palace"); git("push", "-q", "origin", "HEAD:refs/heads/main")
-    print("The palace stands, and nobody has moved in yet.")
+    print(f"The palace stands, for {' '.join(name.split())}. Its setup goes on in the first chat of the talking room.")
+def setup_done():
+    def write(wt):
+        f = wt / "core/identity.md"; s = f.read_text(encoding="utf-8")
+        if OPEN not in s: raise Refused("setup is finished already.")
+        put(f, s.replace(OPEN, "Set up on " + now().date().isoformat() + "."))
+    publish(write, "setup is finished"); print("Setup is finished.")
 
 def main():
     global ARGS, HERE
@@ -406,7 +415,8 @@ def main():
     if not ARGS or ARGS[0] in ("-h", "--help"): print(__doc__); return
     given = opt("--palace"); c = ARGS.pop(0) if ARGS else ""; HERE = locate(given, c == "init")
     try:
-        if c == "init": init()
+        if c == "init": init(ARGS[0])
+        elif c == "setup" and ARGS == ["done"]: setup_done()
         elif c == "start":
             wp = opt("--package"); collect(); start(ARGS[0] if ARGS else None, wp)
         elif c == "board":

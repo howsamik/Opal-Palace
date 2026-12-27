@@ -99,6 +99,19 @@ echo "== 12 the program finds the memory by itself"; mkdir -p $T/alone/work; git
 git clone -q file://$HUB $T/alone/memory2; cd $T/alone/work; ok "$($H $P board)" "more than one memory" "two memories: it asks which"; ok "$($H $P --palace $T/alone/memory board)" "Work packages" "--palace names one"
 mkdir -p $T/empty/x; cd $T/empty/x; ok "$(env HOME=$T/empty $P start)" "not cloned" "no memory here: it says so"; git init -q $T/empty/other; ok "$(env HOME=$T/empty $P --palace $T/empty/other start)" "not the clone of a memory" "another repository is refused"
 cd $T/alone/memory; echo '{"format": 2}' > opal.json; git -c user.name=t -c user.email=t@e.x commit -qam newer; git push -q origin HEAD:main; cd $T/chatA; ok "$($P start)" "Update the plugin" "a newer memory is not touched"; ok "$(echo x | $P save note "x")" "Update the plugin" "nor written"
-echo "== 13 a new palace"; git init -q --bare -b main $T/new.git; git clone -q $T/new.git $T/newhome 2>/dev/null; cd $T/newhome; ok "$($P init)" "nobody has moved in" "init in an empty repository"; ok "$($P start)" "nobody has moved in yet" "it opens"; ok "$($P init)" "not empty" "init never overwrites"; ok "$(echo "The person is called Mira." | $P save fact "Name")" "Saved" "first save"; $P project new "Garden" "a vegetable garden" ; ok "$($P start garden)" "a vegetable garden" "first project"; git -C $T/new.git ls-tree -r --name-only main
+echo "== 13 a new palace"; git init -q --bare -b main $T/new.git; git clone -q $T/new.git $T/newhome 2>/dev/null; cd $T/newhome
+ok "$($P init)" "missing in the command" "init wants the person's name"; ok "$($P init "Mira")" "for Mira" "init in an empty repository"; X=$($P start); ok "$X" "called Mira" "it opens and knows the name"; ok "$X" "Setup: not finished" "it knows that setup goes on"; ok "$($P init "Eve")" "not empty" "init never overwrites"
+$P project new "Garden" "a vegetable garden" >/dev/null; ok "$($P start garden)" "a vegetable garden" "first project"; ok "$($P setup done)" "finished" "setup is finished"; X=$($P start); ok "$X" "Set up on 20" "it says since when"; no "$X" "not finished" "and stops asking"; ok "$($P setup done)" "NOT DONE" "only once"; ok "$X" "No passphrase is set" "it says that the passphrase is missing"
+echo "== 14 the guide"; G="python3 -B $PLUGIN/../opal-initiate/scripts/guide.py"
+ok "$($G repo)" "name: opal-palace-4-[a-z0-9]\{6\}$" "a name with six random letters"; no "$($G repo | head -1)" "$($G repo | head -1)" "a new one each time"; ok "$($G repo)" "github.com/new?name=opal-palace-4-[a-z0-9]*&visibility=private" "the link asks for a private one"
+for c in welcome memory access room chat passphrase ready worker; do $G card $c --repo mira/opal-palace-4-k7m2qx | python3 -c "
+import sys,html.parser
+class H(html.parser.HTMLParser):
+    n=[]; bad=0
+    def handle_starttag(s,t,a): t in ('br',) or s.n.append(t)
+    def handle_endtag(s,t): s.bad+= not s.n or s.n.pop()!=t
+h=H(); x=sys.stdin.read(); h.feed(x); print('  ok   card $c' if not h.n and not h.bad and len(x)<4000 and x.count('class=m')+x.count('class=\"m\"')==1 else '  FAIL card $c')"; ok "$($G text $c --repo mira/opal-palace-4-k7m2qx)" "Memory" "text $c"; done
+ok "$($G card memory --repo 'x\"><script>')" "NOT DONE" "no strange repository name"; ok "$($G card access --repo a/b --link https://example.org)" "NOT DONE" "no link to another site"; ok "$($G card access --repo a/b --link https://github.com/settings/installations)" "settings/installations" "a link to GitHub is shown"
+X=$($G instructions talking --repo mira/opal-palace-4-k7m2qx --name "Mira"); ok "$(head -2 <<<"$X" | tr '\n' ' ')" "^Opal Palace memory: mira/opal-palace-4-k7m2qx Opal Palace room: talking" "the talking room's text starts right"; ok "$X" "I am Mira\." "with the name"; no "$X" "<your" "and no gaps"; X=$($G instructions worker --repo mira/x --name "Mira"); ok "$X" "room: worker" "the worker room's text"; no "$X" "<your" "without gaps too"
 } 2>&1 | tee $LOG
 echo; echo "ok: $(grep -c '^  ok ' $LOG)   FAIL: $(grep -c '^  FAIL ' $LOG)"; ! grep -q '^  FAIL ' $LOG
