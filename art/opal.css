@@ -1,16 +1,5 @@
 .o{font-size:14px}
 .o i{font-size:18px;vertical-align:-3px}
-.o .scene{position:relative;border-radius:16px;overflow:hidden;background:#0b1030;margin-bottom:16px;color:#fff}
-.o .scene svg,.o .scene canvas{display:block;width:100%}
-.o .scene canvas{position:absolute;inset:0;height:100%;pointer-events:none}
-.o .over{position:absolute;left:0;right:0;top:0;padding:18px 20px 0;text-align:center;pointer-events:none;z-index:1}
-.o .over b{display:block;font:400 27px/1.2 var(--font-voice,Georgia,serif);letter-spacing:.2px;color:#fff}
-.o .over.big b{font-size:36px}
-.o .over span{display:block;margin-top:6px;font-size:14px;color:#d7dcff}
-.o .gems{position:absolute;left:0;right:0;bottom:0;display:flex;padding:10px 12px 12px;background:rgba(8,11,34,.5);text-align:center}
-.o .gems div{flex:1;min-width:0;font-size:12px;line-height:1.3;color:#b9c0ea}
-.o .gems strong{display:block;font-weight:500;color:#dfe3ff;font-size:13px}
-.o .gems .h strong{color:#fff}.o .gems svg{width:24px;height:24px;margin:0 auto 3px}
 .o .r,.o .b,.o .g{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .o .r{flex-wrap:nowrap}.o .b{margin-top:16px}.o .g{align-items:stretch}
 .o .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:500;background:#6d5bd0;color:#fff}
@@ -24,4 +13,3 @@
 .o button.m:focus-visible,.o a.m:focus-visible{outline:2px solid #6d5bd0;outline-offset:2px}
 .o input.name{flex:1;min-width:150px;height:42px;font-size:16px;border-radius:10px;padding:0 14px}
 .o .err{flex-basis:100%;font-size:13px;color:var(--text-danger);min-height:0}
-@media(max-width:460px){.o .over b{font-size:20px}.o .over.big b{font-size:26px}.o .over{padding:14px 12px 0}.o .over span{font-size:13px}.o .gems{padding:8px 4px}.o .gems strong{font-size:12px}.o .gems div{font-size:11px}}
