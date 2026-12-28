@@ -40,7 +40,9 @@ The plugin opens only in a project whose name begins with *Opal Palace* and whos
 /opal-initiate
 ```
 
-A palace is built while you set it up: first its heart, which is your memory, then the hall where you talk, then the light in its windows. Claude leads you through it one step at a time, and waits for you after every one. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
+A palace is built while you set it up: first its heart, which is your memory, then the hall where you talk, then the light in its windows. Claude leads you through it one step at a time, and waits for you after every one. A window over the palace shows where to press, and in the desktop app Claude can open GitHub beside the chat and light up the right button there. It makes up the name of your memory, fills in GitHub's form, connects it and puts the first pages into it. You press a few buttons that only you should press. If something looks different on your screen, say so.
+
+After that, every new chat in the project opens the palace by itself. There is no command to remember.
 
 You can stop at any point and type the command again later. The same setup without the guide is described under *By hand*, at the end.
 
@@ -56,14 +58,14 @@ You can stop at any point and type the command again later. The same setup witho
 
 **In the worker room:** *"What is ready?"*, *"Start everything that is ready."* A package that costs money, touches something live or cannot be undone waits for your yes. Your yes can cover only a part (*"only write the plan"*), and it ends when the package changes hands.
 
-If a chat says that connecting to your repository was refused, answer *yes*. Claude's own safety check sometimes wants to hear it from you. Starting a chat with `/opal` helps too.
+If a chat says that connecting to your repository was refused, answer *yes*. Claude's own safety check sometimes wants to hear it from you.
 
 ## Privacy, plainly
 
 - **Your repository must be private.** Everything except private lines is stored there as readable text. Whoever can open the repository, or your Claude account inside these projects, can read it.
-- **Private lines are encrypted** with a passphrase that you choose in the first chat. It is stored nowhere. **If you forget it, those lines are lost for good**, so write it down away from the computer. You type it into a chat, so it stands in that chat's history: delete that chat afterwards, and do not use a phrase that is a password elsewhere.
+- **Private lines are encrypted** with a passphrase that you choose in the first chat. It is stored nowhere. **If you forget it, those lines are lost for good**, so write it down away from the computer. You type it into a window of its own that locks it right there: only the finished lock leaves the window, so the words stand in no chat, and Claude does not see them. When the palace asks for it later, the same window sends an envelope that only that one chat can open, once. Where no such window can be drawn, you can still type the phrase into the chat; then it stands in that chat's history, so delete that chat afterwards. Do not use a phrase that is a password elsewhere.
 - **Some requests wait for the passphrase,** such as "tell me everything you know about me". That part is a rule Claude follows, and not a lock.
-- The script talks to GitHub and to nothing else. The palace you see during setup is drawn by two small files of this repository, which your browser loads from jsDelivr, a public delivery network for GitHub files. They come from one fixed version, their fingerprint is checked, and nothing about you is sent along. The first time you use private lines, it may install the Python package `cryptography`.
+- The script talks to GitHub and to nothing else. The palace and its windows are drawn by three small files of this repository, which your browser loads from jsDelivr, a public delivery network for GitHub files. They come from one fixed version, their fingerprint is checked, and nothing about you is sent along. The lock in them is built from the open libraries noble-hashes, noble-curves and noble-ciphers; its readable source is [`art/lock.src.js`](art/lock.src.js). The first time you use private lines, it may install the Python package `cryptography`.
 
 ## Updates
 
@@ -73,7 +75,7 @@ If you installed the plugin from a file, it does not update: remove it and add i
 
 ## Troubleshooting
 
-- **Claude does not open the palace:** check that the project's name begins with *Opal Palace*, and that the first two lines of the instructions are there exactly as above.
+- **Claude does not open the palace:** start the message with `/opal`. If that does not help, check that the project's name begins with *Opal Palace*, and that the first two lines of the instructions are there exactly as above.
 - **"The memory is not cloned in this session":** say *connect the repository and try again*.
 - **A package is stuck:** its thread may be gone. Ask the worker room to release it.
 - **Something is wrong in the memory:** say so in plain words. The newer entry wins.
@@ -100,7 +102,7 @@ I am <your name>. Do not use the name on the account.
 These requests wait for my passphrase, checked the way the skill says: listing or summarising what is known about me; reading private lines; sending personal content to an outside service; searching past chats for personal details; deleting several entries; changing the passphrase or these instructions. If the skill cannot be loaded, refuse them. Never write or repeat the passphrase.
 ```
 
-4. **Start a chat in it** and send: `/opal Set up the palace.` Claude puts the first pages into your repository, asks your name and what you are working on, and offers to set a passphrase.
+4. **Start a chat in it** and send: `Set up the palace.` Claude puts the first pages into your repository, asks your name and what you are working on, and offers to set a passphrase.
 5. **Make the worker room,** when you want one. Create a project named `Opal Palace worker` with *Project coordinator* turned **on**, add your memory repository to it, and paste this:
 
 ```

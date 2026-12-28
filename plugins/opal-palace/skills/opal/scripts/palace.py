@@ -21,14 +21,15 @@ Work packages
 Private lines (locked with the passphrase; saving needs no passphrase, reading does)
   private save [--in <project>]                  the line on standard input
   private read                                   needs an open lock
-  pass set | pass check                          the phrase on standard input; PASS keeps the lock open 5 hours in this chat
+  pass lock | pass open                          the line that the person's window sent, on standard input; PASS keeps the lock open 5 hours in this chat
+  pass set | pass check                          the same, with the phrase itself, where no window can be drawn
 The keeper
   tidy begin --by "<who>" | tidy finish <id> <id> ... | tidy stop
 A new palace
   init "<name of the person>"                    in the clone of an empty repository: puts the first pages into it
   setup done                                     the first chat has gone through everything
 """
-import base64, contextlib, datetime, fcntl, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tempfile, time, unicodedata
+import base64, contextlib, datetime, fcntl, hashlib, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tempfile, time, unicodedata
 
 HERE = None  # the clone of the memory: main() finds it
 MARK, FORMAT = "opal.json", 1  # the file that says "this repository is a memory", and the newest layout this program knows
@@ -249,25 +250,62 @@ def kek(C, p, salt): return C["Scrypt"](salt=salt, length=32, n=2 ** 16, r=8, p=
 def line_key(C, shared): return C["HKDF"](algorithm=C["hashes"].SHA256(), length=32, salt=None, info=b"opal-line").derive(shared)
 def held(): return pathlib.Path(tempfile.gettempdir()) / f"opal-open-{os.getuid()}.json"
 def raw(C, k): return k.private_bytes(C["ser"].Encoding.Raw, C["ser"].PrivateFormat.Raw, C["ser"].NoEncryption())
+# The window in which a passphrase is typed (art/lock.src.js) makes and reads the same lines: parts in base64url, joined by dots,
+# and six signs at the end that show a slip in copying. The words themselves never reach this program that way.
+def u64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
+def total(t): return u64(hashlib.sha256(t.encode()).digest())[:6]
+def line(*parts): t = ".".join(u64(b) for b in parts); return t + "." + total(t)
+def parts(t, sizes):
+    found = re.findall(r"[\w-]+(?:\.[\w-]+)+", t); t = max(found, key=len, default="")
+    body, _, end = t.rpartition(".")
+    if not body or total(body) != end: stop("the line was copied with a mistake. Read the person's message again and copy it exactly.")
+    out = [base64.urlsafe_b64decode(x + "=" * (-len(x) % 4)) for x in body.split(".")]
+    if [len(b) for b in out] != sizes: stop("that is not the line this needs.")
+    return out
+def asked(): return pathlib.Path(tempfile.gettempdir()) / f"opal-ask-{os.getuid()}.json"
+def keep(f, d): f.unlink(missing_ok=True); f.touch(mode=0o600); f.write_text(json.dumps(d))
+def half(C, k): return k.public_key().public_bytes(C["ser"].Encoding.Raw, C["ser"].PublicFormat.Raw)
+def new_lock(lock):
+    def write(wt):
+        if (wt / "core/lock.json").exists(): raise Refused("a passphrase is set already.")
+        put(wt / "core/lock.json", json.dumps(lock, indent=1) + "\n")
+    publish(write, "the lock is set"); print("The passphrase is set.")
+def passed(k, lock):
+    keep(held(), dict(until=time.time() + OPEN_HOURS * 3600, key=b64(k), of=lock["public"]))
+    print("PASS, until " + (now() + datetime.timedelta(hours=OPEN_HOURS)).strftime("%H:%M UTC") + " in this chat")
 def lock_cmd(cmd):
-    C, p = crypto(), phrase()
+    if cmd not in ("set", "check", "lock", "ask", "open"): stop("pass lock, pass open, pass set or pass check.")
+    C = crypto()
+    if cmd == "lock":
+        salt, nonce, key, pub = parts(sys.stdin.read(), [16, 12, 48, 32])
+        new_lock(dict(v=1, salt=b64(salt), nonce=b64(nonce), key=b64(key), public=b64(pub))); return
     if cmd == "set":
+        p = phrase()
         if not 20 <= len(p) <= 120: stop("a passphrase has 20 to 120 letters and digits. Spaces and punctuation are not counted.")
         k = C["Priv"].generate(); salt, nonce = os.urandom(16), os.urandom(12)
-        pub = k.public_key().public_bytes(C["ser"].Encoding.Raw, C["ser"].PublicFormat.Raw)
-        lock = dict(v=1, salt=b64(salt), nonce=b64(nonce), key=b64(C["AES"](kek(C, p, salt)).encrypt(nonce, raw(C, k), b"opal-lock")), public=b64(pub))
-        def write(wt):
-            if (wt / "core/lock.json").exists(): raise Refused("a passphrase is set already.")
-            put(wt / "core/lock.json", json.dumps(lock, indent=1) + "\n")
-        publish(write, "the lock is set"); print("The passphrase is set."); return
+        new_lock(dict(v=1, salt=b64(salt), nonce=b64(nonce), key=b64(C["AES"](kek(C, p, salt)).encrypt(nonce, raw(C, k), b"opal-lock")), public=b64(half(C, k)))); return
     with tree() as wt:
         f = wt / "core/lock.json"
         if not f.exists(): stop("no passphrase is set yet.")
         lock = json.loads(f.read_text())
+    if cmd == "ask":
+        # one key for one answer, kept here for half an hour: a line from another chat, or an old one, opens nothing
+        me = C["Priv"].generate(); keep(asked(), dict(until=time.time() + 1800, key=b64(raw(C, me))))
+        print(line(un(lock["salt"]), un(lock["nonce"]), un(lock["key"]), half(C, me))); return
+    if cmd == "open":
+        e, nonce, sealed = parts(sys.stdin.read(), [32, 12, 48])
+        a = asked(); d = json.loads(a.read_text()) if a.exists() else {}
+        if d.get("until", 0) < time.time(): a.unlink(missing_ok=True); stop("this chat is not waiting for an answer, or it waited too long. Show the window again.")
+        try:
+            shared = C["Priv"].from_private_bytes(un(d["key"])).exchange(C["Pub"].from_public_bytes(e))
+            k = C["AES"](C["HKDF"](algorithm=C["hashes"].SHA256(), length=32, salt=None, info=b"opal-envelope").derive(shared)).decrypt(nonce, sealed, None)
+            if b64(half(C, C["Priv"].from_private_bytes(k))) != lock["public"]: raise ValueError
+        except Exception: print("FAIL"); sys.exit(1)
+        a.unlink(missing_ok=True); passed(k, lock); return
+    p = phrase()
     try: k = C["AES"](kek(C, p, un(lock["salt"]))).decrypt(un(lock["nonce"]), un(lock["key"]), b"opal-lock")
     except Exception: print("FAIL"); sys.exit(1)
-    h = held(); h.touch(mode=0o600); h.write_text(json.dumps(dict(until=time.time() + OPEN_HOURS * 3600, key=b64(k))))
-    print("PASS, until " + (now() + datetime.timedelta(hours=OPEN_HOURS)).strftime("%H:%M UTC") + " in this chat")
+    passed(k, lock)
 def private(cmd):
     C = crypto()
     if cmd == "save":
@@ -283,9 +321,10 @@ def private(cmd):
         publish(write, "a private line"); print("Saved and locked: " + i); return
     h = held(); d = json.loads(h.read_text()) if h.exists() else {}
     if d.get("until", 0) < time.time():
-        h.unlink(missing_ok=True); stop("the lock is closed. Ask for the passphrase, then run pass check.")
+        h.unlink(missing_ok=True); stop("the lock is closed. Ask for the passphrase first.")
     k = C["Priv"].from_private_bytes(un(d["key"]))
     with tree() as wt:
+        if json.loads((wt / "core/lock.json").read_text())["public"] != d.get("of"): stop("the lock is closed. Ask for the passphrase first.")
         fs = sorted((wt / "core/private").glob("*.json"))
         for f in fs:
             x = json.loads(f.read_text()); t = json.loads(C["AES"](line_key(C, k.exchange(C["Pub"].from_public_bytes(un(x["from_"]))))).decrypt(un(x["nonce"]), un(x["text"]), None))
