@@ -1,6 +1,6 @@
 ![A palace like a castle on a rock, light in every window, an opal at its heart](docs/palace.jpg)
 
-# Opal Palace 4
+# <img src="docs/icon.svg" width="40" height="40" alt="" align="top"> Opal Palace 4
 
 A memory for Claude that lives in the cloud, made by **@whysamik** (Instagram) · **@whysamik_** (Discord). An independent project, not affiliated with Anthropic or GitHub.
 

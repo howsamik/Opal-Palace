@@ -1,9 +1,10 @@
 {
   "name": "opal-palace",
   "displayName": "Opal Palace",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "description": "A long-term memory for Claude in a private GitHub repository of your own, with work packages that many threads can share. It opens only in a project named Opal Palace whose instructions name that repository.",
   "author": { "name": "whysamik" },
   "homepage": "https://github.com/howsamik/Opal-Palace",
-  "license": "GPL-3.0"
+  "license": "GPL-3.0",
+  "icon": "./docs/icon.png"
 }
